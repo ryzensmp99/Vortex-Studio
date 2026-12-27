@@ -96,18 +96,25 @@ private val JAVA_25_MC_VERSIONS = listOf(
     "26.3", "26.2", "26.1.2", "26.1"
 )
 
-private fun minecraftVersionsForJava(runtime: JavaRuntime): List<String> = when (runtime.version) {
-    "17" -> JAVA_17_MC_VERSIONS
-    "21" -> JAVA_21_MC_VERSIONS
-    "25" -> JAVA_25_MC_VERSIONS
-    else -> runtime.minecraftVersions
+private fun minecraftVersionsForJava(runtime: JavaRuntime): List<String> = when {
+    runtime.name.contains("17") || runtime.label.contains("17") -> JAVA_17_MC_VERSIONS
+    runtime.name.contains("21") || runtime.label.contains("21") -> JAVA_21_MC_VERSIONS
+    runtime.name.contains("25") || runtime.label.contains("25") -> JAVA_25_MC_VERSIONS
+    else -> JAVA_21_MC_VERSIONS
 }
 
-private fun defaultRangeForJava(runtime: JavaRuntime): String = when (runtime.version) {
-    "17" -> "1.16.5 – 1.20.4"
-    "21" -> "1.20.5 – 1.21.11"
-    "25" -> "26.1 – 26.3"
-    else -> runtime.rangeLabel
+private fun defaultRangeForJava(runtime: JavaRuntime): String = when {
+    runtime.name.contains("17") || runtime.label.contains("17") -> "1.16.5 – 1.20.4"
+    runtime.name.contains("21") || runtime.label.contains("21") -> "1.20.5 – 1.21.11"
+    runtime.name.contains("25") || runtime.label.contains("25") -> "26.1 – 26.3"
+    else -> "1.20.5 – 1.21.11"
+}
+
+private fun gradleVersionForJava(runtime: JavaRuntime): String = when {
+    runtime.name.contains("17") || runtime.label.contains("17") -> "8.5"
+    runtime.name.contains("21") || runtime.label.contains("21") -> "8.9"
+    runtime.name.contains("25") || runtime.label.contains("25") -> "8.12"
+    else -> "8.9"
 }
 
 @Composable
@@ -660,7 +667,7 @@ private fun MinecraftBuildConfigCard(
                 stepBadge = "STEP A",
                 label = "Java Runtime",
                 displayValue = "${selectedJava.label}  (${defaultRangeForJava(selectedJava)})",
-                supportingText = "Gradle ${selectedJava.gradleVersion} compatible runtime",
+                supportingText = "Gradle ${gradleVersionForJava(selectedJava)} compatible runtime",
                 enabled = !universalMode,
                 expanded = javaMenuExpanded && !universalMode,
                 leadingIcon = {
@@ -693,7 +700,7 @@ private fun MinecraftBuildConfigCard(
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
                                 )
                                 Text(
-                                    text = "$count versions · Gradle ${runtime.gradleVersion}",
+                                    text = "$count versions · Gradle ${gradleVersionForJava(runtime)}",
                                     color = VortexPalette.TextMuted,
                                     fontSize = 11.sp,
                                     fontFamily = FontFamily.Monospace
@@ -1168,7 +1175,7 @@ private fun SelectorPill(
                 }
             )
             .border(
-                width = if (selected) 1.dp else 1.dp,
+                width = 1.dp,
                 color = if (selected) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.12f),
                 shape = shape
             )
