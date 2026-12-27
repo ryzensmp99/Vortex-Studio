@@ -150,11 +150,9 @@ fun VortexApp(viewModel: VortexViewModel) {
                                 onAutoFixToggled = { viewModel.setAutoFixEnabled(it) },
                                 onSfxToggled = { viewModel.setSfxEnabled(it) },
                                 onTimeoutModeChange = { viewModel.setTimeoutMode(it) },
-                                onGradientThemeChange = { viewModel.setGradientTheme(it) },
                                 onTestOpenRouter = { viewModel.testOpenRouterConnection() },
                                 onTestGitHub = { viewModel.testGitHubConnection() },
-                                onMoveModel = { model, moveUp -> viewModel.moveModelInPriorityOrder(model, moveUp) },
-                                onResetPriorityOrder = { viewModel.resetModelPriorityOrder() }
+                                onMoveModel = { _, _ -> }
                             )
                         }
                     }
