@@ -6,20 +6,16 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -46,14 +42,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vortexstudio.ai.model.VortexTab
 import com.vortexstudio.ai.state.VortexViewModel
 import com.vortexstudio.ai.ui.components.SplashOverlay
-import com.vortexstudio.ai.ui.components.VortexLogo
 import com.vortexstudio.ai.ui.screens.BuildScreen
 import com.vortexstudio.ai.ui.screens.LiveScreen
 import com.vortexstudio.ai.ui.screens.ProjectsScreen
@@ -142,14 +136,22 @@ fun VortexApp(viewModel: VortexViewModel) {
                             )
                             VortexTab.SETTINGS -> SettingsScreen(
                                 state = state,
-                                onOpenRouterKeyChange = { viewModel.setOpenRouterApiKey(it) },
-                                onGitHubTokenChange = { viewModel.setGitHubToken(it) },
-                                onGitHubOwnerChange = { viewModel.setGitHubOwner(it) },
-                                onActiveModelChange = { viewModel.setActiveModel(it) },
-                                onFallbackToggled = { viewModel.setFallbackEnabled(it) },
-                                onTestOpenRouter = { viewModel.testOpenRouterConnection() },
+                                onSaveCredentials = { key, token, owner ->
+                                    viewModel.setOpenRouterApiKey(key)
+                                    viewModel.setGitHubToken(token)
+                                    viewModel.setGitHubOwner(owner)
+                                },
+                                onTestOpenRouter = { _ -> viewModel.testOpenRouterConnection() },
                                 onTestGitHub = { _, _ -> viewModel.testGitHubConnection() },
-                                onMoveModel = { _, _ -> }
+                                onSelectModel = { viewModel.setActiveModel(it) },
+                                onToggleFallback = { viewModel.setFallbackEnabled(it) },
+                                onMoveModel = { _, _ -> },
+                                onResetModelOrder = { viewModel.resetModelPriorityOrder() },
+                                onToggleAutoFix = { viewModel.setAutoFixEnabled(it) },
+                                onToggleSfx = { viewModel.setSfxEnabled(it) },
+                                onSelectTimeoutMode = { viewModel.setTimeoutMode(it) },
+                                onSelectTheme = { viewModel.setGradientTheme(it) },
+                                onApplyGradientTheme = { _, _ -> }
                             )
                         }
                     }
