@@ -60,6 +60,10 @@ import com.vortexstudio.ai.ui.theme.LocalVortexAccents
 import com.vortexstudio.ai.ui.theme.VortexPalette
 import java.io.File
 
+private val StatusEmerald = Color(0xFF10B981)
+private val StatusAmber = Color(0xFFF59E0B)
+private val StatusRose = Color(0xFFF43F5E)
+
 @Composable
 fun LiveScreen(
     state: VortexUiState,
@@ -193,7 +197,7 @@ fun LiveScreen(
                             Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
                                 contentDescription = null,
-                                tint = VortexPalette.Emerald,
+                                tint = StatusEmerald,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -330,12 +334,11 @@ fun LiveScreen(
 
 @Composable
 private fun LogItemRow(log: LogEntry) {
-    val accents = LocalVortexAccents.current
     val (badgeColor, badgeIcon) = when (log.level) {
         LogLevel.INFO -> Pair(VortexPalette.Cyan, Icons.Rounded.Info)
-        LogLevel.WARNING -> Pair(VortexPalette.Amber, Icons.Rounded.WarningAmber)
-        LogLevel.ERROR -> Pair(VortexPalette.Rose, Icons.Rounded.ErrorOutline)
-        LogLevel.SUCCESS -> Pair(VortexPalette.Emerald, Icons.Rounded.CheckCircle)
+        LogLevel.WARNING -> Pair(StatusAmber, Icons.Rounded.WarningAmber)
+        LogLevel.ERROR -> Pair(StatusRose, Icons.Rounded.ErrorOutline)
+        LogLevel.SUCCESS -> Pair(StatusEmerald, Icons.Rounded.CheckCircle)
     }
 
     Row(
@@ -371,9 +374,9 @@ private fun LogItemRow(log: LogEntry) {
         Text(
             text = log.message,
             color = when (log.level) {
-                LogLevel.ERROR -> VortexPalette.Rose
-                LogLevel.WARNING -> VortexPalette.Amber
-                LogLevel.SUCCESS -> VortexPalette.Emerald
+                LogLevel.ERROR -> StatusRose
+                LogLevel.WARNING -> StatusAmber
+                LogLevel.SUCCESS -> StatusEmerald
                 LogLevel.INFO -> Color.White.copy(alpha = 0.88f)
             },
             fontSize = 12.sp,
