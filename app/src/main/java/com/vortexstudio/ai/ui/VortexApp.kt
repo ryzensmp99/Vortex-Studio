@@ -147,11 +147,8 @@ fun VortexApp(viewModel: VortexViewModel) {
                                 onGitHubOwnerChange = { viewModel.setGitHubOwner(it) },
                                 onActiveModelChange = { viewModel.setActiveModel(it) },
                                 onFallbackToggled = { viewModel.setFallbackEnabled(it) },
-                                onAutoFixToggled = { viewModel.setAutoFixEnabled(it) },
-                                onSfxToggled = { viewModel.setSfxEnabled(it) },
-                                onTimeoutModeChange = { viewModel.setTimeoutMode(it) },
                                 onTestOpenRouter = { viewModel.testOpenRouterConnection() },
-                                onTestGitHub = { viewModel.testGitHubConnection() },
+                                onTestGitHub = { _, _ -> viewModel.testGitHubConnection() },
                                 onMoveModel = { _, _ -> }
                             )
                         }
