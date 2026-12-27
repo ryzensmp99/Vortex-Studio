@@ -63,6 +63,7 @@ import java.io.File
 private val StatusEmerald = Color(0xFF10B981)
 private val StatusAmber = Color(0xFFF59E0B)
 private val StatusRose = Color(0xFFF43F5E)
+private val StatusCyan = Color(0xFF06B6D4)
 
 @Composable
 fun LiveScreen(
@@ -335,7 +336,7 @@ fun LiveScreen(
 @Composable
 private fun LogItemRow(log: LogEntry) {
     val (badgeColor, badgeIcon) = when (log.level) {
-        LogLevel.INFO -> Pair(VortexPalette.Cyan, Icons.Rounded.Info)
+        LogLevel.INFO -> Pair(StatusCyan, Icons.Rounded.Info)
         LogLevel.WARNING -> Pair(StatusAmber, Icons.Rounded.WarningAmber)
         LogLevel.ERROR -> Pair(StatusRose, Icons.Rounded.ErrorOutline)
         LogLevel.SUCCESS -> Pair(StatusEmerald, Icons.Rounded.CheckCircle)
