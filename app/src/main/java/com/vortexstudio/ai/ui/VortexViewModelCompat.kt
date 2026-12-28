@@ -1,6 +1,11 @@
 package com.vortexstudio.ai.ui
 
+import com.vortexstudio.ai.model.VortexProject
 import com.vortexstudio.ai.state.VortexViewModel
+
+fun VortexViewModel.downloadApk(project: VortexProject) {
+    downloadApk(project.id)
+}
 
 fun VortexViewModel.moveModelInPriorityOrder(model: String, delta: Int) {
     val moveUp = when {
